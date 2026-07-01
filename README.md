@@ -17,3 +17,5 @@ Advanced Cyber Security Testing Tool dengan GUI modern.
    ```batch
    install.bat
    ```
+<img width="633" height="442" alt="Screenshot 2026-07-01 175312" src="https://github.com/user-attachments/assets/3f26a066-6c59-44ab-abd1-0711a02b583b" />
+<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/3ae0c15c-861e-4423-8aa1-101af8b949b2" />
