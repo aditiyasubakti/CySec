@@ -1,0 +1,6 @@
+# Cyber Security - Dependencies
+# Install dengan: pip install -r requirements.txt
+
+PyYAML>=6.0.1
+certifi>=2024.0.0
+bcrypt>=5.0.0
