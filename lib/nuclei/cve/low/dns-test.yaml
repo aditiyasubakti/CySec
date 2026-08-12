@@ -1,0 +1,20 @@
+id: dns-query-test
+
+info:
+  name: DNS Query Test
+  author: test
+  severity: info
+  description: Test DNS query
+
+dns:
+  - connections:
+      - address: "8.8.8.8:53"
+        name: "{{Hostname}}"
+        type: A
+
+    matchers:
+      - type: word
+        words:
+          - "DNS Query"
+          - "Response"
+        condition: and

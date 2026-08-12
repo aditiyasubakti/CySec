@@ -1,0 +1,62 @@
+id: laravel-debug-enabled
+
+info:
+  name: Laravel Debug Mode Enabled
+  author: projectdiscovery, gy741
+  severity: high
+  description: |
+    Laravel debug mode was found enabled on the target system. 
+    This exposes sensitive information including environment variables, database credentials, 
+    and source code snippets via error pages like Ignition or Whoops.
+  impact: |
+    Attackers can leverage the exposed configuration data, environment variables, 
+    and application structure to mount further targeted attacks or compromise underlying infrastructure.
+  remediation: Set 'APP_DEBUG=false' in the application '.env' file for production environments.
+  reference:
+    - https://laravel.com
+    - https://github.com
+  classification:
+    cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N
+    cvss-score: 7.5
+  metadata:
+    max-request: 2
+    shodan-query: http.favicon.hash:2075591398
+  tags: config,laravel,exposure,debug,misconfiguration
+
+http:
+  - raw:
+      # Metode 1: Memicu galat dengan mengirimkan metode HTTP yang tidak diizinkan pada rute acak
+      - |
+        POST /notfound_laravel_debug_test_{{rand_text_alpha(5)}} HTTP/1.1
+        Host: {{Hostname}}
+
+      # Metode 2: Memicu galat dengan format URL yang rusak pada rute acak
+      - |
+        GET /%20_laravel_debug_test_{{rand_text_alpha(5)}} HTTP/1.1
+        Host: {{Hostname}}
+
+    stop-at-first-match: true
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 404
+          - 405
+          - 500
+
+      - type: or
+        part: body
+        words:
+          - "Environment & details:"
+          - "://laravel.com"
+          - "Did you mean one of these?"
+          - 'Whoops\Exception\ErrorException'
+          - "DB_PASSWORD"
+          - "APP_DEBUG"
+
+    extractors:
+      - type: regex
+        name: laravel-version
+        part: body
+        regex:
+          - "Laravel Version<\\/div>\\s*<div class=\"[^\"]+\">\\s*([^<]+)"

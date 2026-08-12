@@ -1,0 +1,26 @@
+id: tcp-test-banner
+
+info:
+  name: TCP Banner Grab Test
+  author: test
+  severity: critical
+  description: Test TCP banner grabbing
+
+tcp:
+  - address:
+      - "{{Hostname}}:21"
+      - "{{Hostname}}:22"
+      - "{{Hostname}}:23"
+
+    inputs:
+      - data: ""
+
+    read-size: 1024
+
+    matchers:
+      - type: word
+        words:
+          - "FTP"
+          - "SSH"
+          - "Telnet"
+        condition: or

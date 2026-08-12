@@ -1,0 +1,21 @@
+id: network-smtp-test
+
+info:
+  name: SMTP Banner Check
+  author: test
+  severity: medium
+  description: Check SMTP banner
+
+network:
+  - address:
+      - "{{Hostname}}:25"
+
+    inputs:
+      - data: ""
+
+    matchers:
+      - type: word
+        words:
+          - "SMTP"
+          - "220"
+        condition: or

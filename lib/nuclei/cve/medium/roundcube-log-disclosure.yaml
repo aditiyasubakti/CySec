@@ -1,0 +1,54 @@
+id: roundcube-log-disclosure
+
+info:
+  name: Roundcube Webmail - Log File Disclosure
+  author: dhiyaneshDk, projectdiscovery
+  severity: medium
+  description: |
+    Roundcube log files (such as errors or sendmail) were found publicly accessible.
+    An unauthenticated attacker can exploit this misconfiguration to harvest sensitive information,
+    including failed login details, localized file paths, and internal server application errors.
+  impact: |
+    Information disclosure of internal mail server activity, application errors, and potential exposure
+    of usernames or IP addresses involved in authentication routines.
+  remediation: Configure the web server (Apache, Nginx, etc.) to deny public access to the 'logs/' directory, or move the directory outside the web root.
+  reference:
+    - https://github.com
+    - https://roundcube.net
+  metadata:
+    max-request: 4
+    verified: true
+    shodan-query: title:"Roundcube Webmail"
+  tags: exposure,logs,roundcube,misconfig,webmail
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/logs/errors"
+      - "{{BaseURL}}/logs/errors.log"
+      - "{{BaseURL}}/roundcube/logs/errors.log"
+      - "{{BaseURL}}/webmail/logs/errors.log"
+
+    stop-at-first-match: true
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        part: body
+        words:
+          - "IMAP Error:"
+          - "DB Error:"
+          - "SMTP Error:"
+          - "PHP Error:"
+          - "Mail Error:"
+        condition: or
+
+      - type: word
+        part: header
+        words:
+          - "text/plain"
+          - "application/octet-stream"
+        condition: or
