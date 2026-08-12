@@ -10,9 +10,14 @@ Advanced Cyber Security Testing Tool dengan GUI modern.
 - **CVE Scanner (Nuclei-style)** - Scan vulnerabilities berdasarkan CVE database
 
 ## 🚀 Quick Start
-
+## LINUX
+1. **Install Dependencies:**
+   ```batch
+   python main.py
+   ```
+   
 ### Windows
-
+! disaranakan menjalakannya pake cmd agar modul nya terbaca dengan baik 
 1. **Install Dependencies:**
    ```batch
    install.bat
